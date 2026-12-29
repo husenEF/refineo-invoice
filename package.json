@@ -9,11 +9,13 @@
     "build": "prisma generate && refine build",
     "dev": "cross-env NODE_OPTIONS=--max_old_space_size=4096 refine dev",
     "format": "prettier --write .",
+    "hash-password": "node scripts/hash-password.mjs",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "prepare": "husky && husky install",
     "refine": "refine",
     "start": "refine start",
+    "test": "vitest run",
     "postinstall": "prisma generate"
   },
   "dependencies": {
@@ -57,7 +59,8 @@
     "husky": "^8.0.0",
     "lint-staged": "^15.4.3",
     "prettier": "^3.5.1",
-    "typescript": "^5.4.2"
+    "typescript": "^5.4.2",
+    "vitest": "^4.1.12"
   },
   "refine": {
     "projectId": "yCjRPY-ombq3E-ofvSpx"
