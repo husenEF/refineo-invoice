@@ -7,6 +7,7 @@ import { cookies } from "next/headers";
 import React, { Suspense } from "react";
 
 import { ColorModeContextProvider } from "@contexts/color-mode";
+import { authProvider } from "@providers/auth-provider";
 import { dataProvider } from "@providers/data-provider";
 import { Refine } from "@refinedev/core";
 
@@ -37,6 +38,7 @@ export default async function RootLayout({
                 <DevtoolsProvider>
                   <Refine
                     routerProvider={routerProvider}
+                    authProvider={authProvider}
                     dataProvider={dataProvider}
                     notificationProvider={useNotificationProvider}
                     resources={[

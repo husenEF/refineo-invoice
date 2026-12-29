@@ -5,33 +5,19 @@ import DarkModeOutlined from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
 import SmsOutlinedIcon from "@mui/icons-material/SmsOutlined";
 import NotificationsOutlinedIcon from "@mui/icons-material/NotificationsOutlined";
-import { Badge, Box } from "@mui/material";
+import { Badge, Button } from "@mui/material";
 import AppBar from "@mui/material/AppBar";
-import Avatar from "@mui/material/Avatar";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
+import { useLogout } from "@refinedev/core";
 import { HamburgerMenu, RefineThemedLayoutV2HeaderProps } from "@refinedev/mui";
 import React, { useContext } from "react";
 
-type IUser = {
-  id: number;
-  name: string;
-  avatar: string;
-  isVerified: boolean;
-};
-
 export const Header: React.FC<RefineThemedLayoutV2HeaderProps> = ({ sticky = true }) => {
   const { mode, setMode } = useContext(ColorModeContext);
-
-  // const { data: user } = useGetIdentity<IUser>();
-  const userDemo: IUser = {
-    name: "Admin name",
-    avatar: "",
-    id: 1,
-    isVerified: true,
-  };
+  const { mutate: signOut, isLoading: isSigningOut } = useLogout();
 
   return (
     <AppBar position={sticky ? "sticky" : "relative"}>
@@ -71,30 +57,21 @@ export const Header: React.FC<RefineThemedLayoutV2HeaderProps> = ({ sticky = tru
               </Badge>
             </IconButton>
 
-            {(userDemo?.avatar || userDemo?.name) && (
-              <Stack direction="row" gap="16px" alignItems="center" justifyContent="center">
-                {userDemo?.name && (
-                  <Box>
-                    <Typography
-                      sx={{
-                        display: {
-                          xs: "none",
-                          sm: "inline-block",
-                        },
-                      }}
-                      variant="subtitle1"
-                      color="primary"
-                    >
-                      {userDemo?.name}
-                    </Typography>
-                    <Typography variant="subtitle2">
-                      {userDemo?.isVerified && "Verified user"}
-                    </Typography>
-                  </Box>
-                )}
-                <Avatar src={userDemo?.avatar} alt={userDemo?.name} />
-              </Stack>
-            )}
+            {/* The app has one owner and no accounts, and only the owner gets to see this. */}
+            <Typography
+              sx={{ display: { xs: "none", sm: "block" }, whiteSpace: "nowrap" }}
+              variant="subtitle1"
+              color="primary"
+            >
+              Signed in as owner
+            </Typography>
+            <Button
+              onClick={() => signOut()}
+              disabled={isSigningOut}
+              sx={{ whiteSpace: "nowrap", flexShrink: 0 }}
+            >
+              Sign out
+            </Button>
           </Stack>
         </Stack>
       </Toolbar>
